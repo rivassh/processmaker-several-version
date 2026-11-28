@@ -1,0 +1,4 @@
+services:
+  pmredis:
+    ports:
+      - "6380:6379"

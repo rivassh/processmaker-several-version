@@ -1,4 +1,4 @@
-FROM php:fpm
+FROM php:8.2-fpm
 
 RUN ls -l /
 
@@ -9,6 +9,12 @@ RUN ls -l /
 RUN apt-get update \
     && apt-get install librdkafka-dev -y \
     && apt-get install -y libxml2-dev libcurl4-openssl-dev unzip wget \
+    && apt-get install -y ca-certificates gnupg \
+    && mkdir -p /etc/apt/keyrings \
+    && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list \
+    && apt-get update \
+    && apt-get install -y nodejs \
     && docker-php-ext-install soap \
     && docker-php-ext-install mysqli \
     && docker-php-ext-install pdo \
@@ -47,8 +53,11 @@ RUN docker-php-ext-configure pcntl --enable-pcntl && \
     docker-php-ext-install pcntl 
 
 RUN docker-php-ext-install mysqli
+RUN curl -fsSL https://pear.php.net/go-pear.phar -o /tmp/go-pear.phar \
+    && php /tmp/go-pear.phar \
+    && rm -f /tmp/go-pear.phar
 
-RUN pecl install rdkafka
+RUN pecl channel-update pecl.php.net && pecl install rdkafka
 
 RUN pecl install --onlyreqdeps --force redis \
     && rm -rf /tmp/pear \
