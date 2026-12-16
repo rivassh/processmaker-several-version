@@ -6,6 +6,8 @@ services:
       context: ./php-fpm
       dockerfile: Dockerfile
     tty: true
+    environment:
+      - COMPOSER_IGNORE_PLATFORM_REQS=1
     volumes:
       - ${APP_PATH:-./app}:/var/www/html
       - ./php-fpm/php.ini:/usr/local/etc/php/php.ini

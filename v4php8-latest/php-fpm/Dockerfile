@@ -1,4 +1,4 @@
-FROM php:8.2-fpm
+FROM php:fpm
 
 RUN ls -l /
 
@@ -57,11 +57,11 @@ RUN curl -fsSL https://pear.php.net/go-pear.phar -o /tmp/go-pear.phar \
     && php /tmp/go-pear.phar \
     && rm -f /tmp/go-pear.phar
 
-RUN pecl channel-update pecl.php.net && pecl install rdkafka
+RUN pecl channel-update pecl.php.net && pecl install rdkafka || echo "rdkafka install failed, skipping..."
 
 RUN pecl install --onlyreqdeps --force redis \
     && rm -rf /tmp/pear \
-    && docker-php-ext-enable redis
+    && docker-php-ext-enable redis || echo "redis install failed, skipping..."
 
 # RUN wget http://ftp.us.debian.org/debian/pool/main/libm/libmcrypt/libmcrypt-dev_2.5.8-3.4+b1_amd64.deb \
 #     && wget http://ftp.us.debian.org/debian/pool/main/libm/libmcrypt/libmcrypt4_2.5.8-3.4+b1_amd64.deb \

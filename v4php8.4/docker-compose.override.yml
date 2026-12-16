@@ -1,0 +1,14 @@
+services:
+  fpm:
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_CLIENT=phpredis
+      - DB_HOSTNAME=mysql
+      - DB_DATABASE=processmaker
+      - DB_USERNAME=pmuser
+      - DB_PASSWORD=secret_pass
+      - FORCE_HTTPS=false
+  redis:
+    ports:
+      - "6380:6379"
